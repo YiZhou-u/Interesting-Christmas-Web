@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090907">
+<title>圣诞礼物 · 恒大债务模拟器</title>
+<style>
+:root{--red:#d71943;--red2:#ff4565;--gold:#d7b76c;--cream:#f5efd9;--muted:#a9a58f;--panel:#17180f;--line:#3c3926;--green:#48d477}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% 32%,#492013 0,transparent 34%),radial-gradient(ellipse at 82% 58%,#3b1019 0,transparent 35%),#090907;color:var(--cream);font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#b88c3020 50%,transparent 80%);animation:glow 9s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translateX(8%);opacity:.5}}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}.flake{position:absolute;top:-12px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.75;box-shadow:0 0 8px #fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(35px,110vh,0)}}
+.wrap{width:min(100%,540px);min-height:100vh;margin:auto;background:#050504eF;border-inline:1px solid #ffffff0c;position:relative;padding:18px 22px 46px;box-shadow:0 0 90px #000}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18;padding:5px 0 15px;color:#c9c2a5;font-size:12px;letter-spacing:1.5px}.brand{font-weight:800;color:var(--gold);font-size:13px}.live{color:#ed5369}.ticker{margin:12px -22px 22px;padding:9px 0;background:linear-gradient(90deg,#760c25,#c51b40,#760c25);white-space:nowrap;overflow:hidden;font-size:12px;letter-spacing:1px;color:#fff0d1}.ticker span{display:inline-block;animation:marquee 19s linear infinite}@keyframes marquee{to{transform:translateX(-50%)}}
+.screen{display:none;animation:rise .55s ease both}.screen.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.eyebrow{text-align:center;color:var(--gold);font-size:11px;letter-spacing:3px;margin:20px 0 13px}.hero-title{text-align:center;font-size:clamp(29px,7vw,42px);line-height:1.28;letter-spacing:2px;margin:0;font-weight:900}.hero-title em{font-style:normal;color:var(--gold);text-shadow:0 0 22px #cba64a55}.sub{text-align:center;color:#a9a18e;font-size:13px;line-height:1.8;margin:14px auto 20px;max-width:340px}
+.gift-stage{height:270px;display:grid;place-items:center;position:relative}.halo{position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#b8133435,transparent 68%);filter:blur(8px)}.gift{width:160px;height:150px;position:relative;filter:drop-shadow(0 18px 20px #a9003340);animation:bob 3s ease-in-out infinite;cursor:pointer;transition:.3s}.gift:hover{transform:scale(1.06) rotate(-2deg)}@keyframes bob{50%{translate:0 -12px}}.gift-box{position:absolute;bottom:0;left:13px;width:134px;height:102px;background:repeating-linear-gradient(135deg,#c20c34 0 24px,#16130f 24px 43px);border:3px solid #8f102a;border-radius:8px;box-shadow:inset 0 0 20px #ff4b6650}.gift-lid{position:absolute;left:3px;top:35px;width:154px;height:31px;border-radius:6px;background:linear-gradient(90deg,#a90c2d,#ed3155,#a90c2d);border:2px solid #8c1026}.ribbon{position:absolute;left:70px;top:35px;width:25px;height:115px;background:linear-gradient(90deg,#b58b37,#ffe5a0,#a87c29);z-index:2}.bow{position:absolute;top:2px;left:48px;width:65px;height:48px;z-index:3}.bow:before,.bow:after{content:"";position:absolute;width:37px;height:32px;border:10px solid #d5b052;border-radius:70% 20% 70% 20%;transform:rotate(28deg)}.bow:after{left:27px;transform:scaleX(-1) rotate(28deg)}.cta{border:0;width:100%;padding:17px 20px;border-radius:99px;color:white;font-size:17px;font-weight:800;letter-spacing:2px;background:linear-gradient(100deg,#a90d31,#ed1746 50%,#a90d31);box-shadow:0 8px 26px #d10e3b45,inset 0 1px #ff9aaa66;cursor:pointer;transition:.2s}.cta:hover{filter:brightness(1.15);transform:translateY(-2px)}.tiny{text-align:center;color:#716c5e;font-size:11px;margin:15px 0}.disclaimer{text-align:center;color:#a78f51;font-size:10px;line-height:1.7;border-top:1px solid #ffffff12;padding-top:15px;margin-top:28px}
+.card{background:linear-gradient(145deg,#222216,#13140e);border:1px solid #63563177;border-radius:20px;padding:20px;margin:18px 0;box-shadow:0 12px 35px #0008,inset 0 1px #ffffff0b}.modal{position:fixed;inset:0;background:#000b;backdrop-filter:blur(8px);display:none;place-items:center;z-index:10;padding:20px}.modal.show{display:grid}.modal-card{width:min(100%,420px);border:1px solid #75643a;border-radius:24px;background:linear-gradient(145deg,#252414,#11120c);padding:28px 24px;text-align:center;box-shadow:0 25px 80px #000}.modal-gift{font-size:45px}.modal h2{margin:12px 0 22px;color:#e8e5cc}.checks{text-align:left;display:grid;gap:15px}.check{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff12;padding-bottom:12px;color:#cfcbb8;font-size:14px}.dot{width:22px;height:22px;border:2px solid #655d42;border-radius:50%;display:grid;place-items:center;color:transparent}.dot.done{border-color:var(--green);color:var(--green)}.dot.run{border-color:var(--red2);animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 6px #e82a4a22}}.progress{height:8px;background:#3a3826;border-radius:20px;margin-top:25px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#9e0b2d,#fa3158);transition:width .5s}
+.success{text-align:center}.pill{display:inline-block;border-radius:99px;padding:8px 22px;background:linear-gradient(90deg,#159b4a,#39d46e);color:white;font-size:13px;font-weight:800;box-shadow:0 0 24px #25c95b44}.result-heading{font-size:23px;line-height:1.5;color:#ed536e;font-weight:900;margin:22px 0 5px}.amount{font-size:clamp(52px,13vw,70px);font-weight:950;letter-spacing:-2px;color:#e84b68;text-shadow:0 0 28px #e3284b33;margin:4px 0}.stamp{display:inline-block;border:2px solid #d9435b;color:#e44a62;padding:5px 12px;transform:rotate(-9deg);font-weight:900;letter-spacing:2px;border-radius:5px;font-size:13px}.caption{font-size:13px;color:#b7b09a;letter-spacing:2px}.people-title{margin:28px 0 15px;font-weight:800}.people{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.person{border:1px solid #494534;background:#0b0b08;color:#e9e4d1;border-radius:99px;padding:12px 4px;font-weight:800;cursor:pointer}.person.selected{background:linear-gradient(100deg,#a80d31,#e91a46);border-color:#f04b69;box-shadow:0 0 22px #d7194344}.family-total{font-weight:800;margin:22px 0;color:#eee8d3}.family-total strong{color:#ed536e;font-size:21px}.outline{width:78%;background:transparent;border:1px solid #625a48;border-radius:99px;padding:13px;color:#ddd5bd;font-weight:800;cursor:pointer}.note{color:#bca45f;font-size:12px;margin-top:14px}.section-title{font-size:19px;color:#c5d8b8;margin:0 0 18px}.debt-row{margin:18px 0}.debt-top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px;color:#d8d2bd}.debt-top b{color:#e84b68;white-space:nowrap}.pct{color:#a29a83;font-size:11px}.track{height:9px;background:#373625;border-radius:99px;margin-top:10px;overflow:hidden}.track i{display:block;height:100%;background:linear-gradient(90deg,#a50d30,#ed3154);border-radius:99px;animation:fill 1s ease both;transform-origin:left}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.basis{display:grid;grid-template-columns:1fr 20px 1fr 20px 1fr;gap:3px;align-items:center;text-align:center}.basis strong{font-size:16px;color:#e5d8a7;display:block}.basis small{display:block;color:#a9a18a;line-height:1.6;font-size:10px;margin-top:8px}.operator{color:var(--gold);font-size:20px}.footer-actions{display:flex;gap:10px;margin-top:20px}.footer-actions button{flex:1}.ghost{background:transparent;border:1px solid #5a523f;color:#d8d0b8;border-radius:99px;padding:12px;cursor:pointer}.tag{font-size:10px;color:#bda35e;letter-spacing:2px}
+@media(min-width:700px){body{padding:25px 0}.wrap{border:1px solid #4b3d252e;border-radius:28px;min-height:calc(100vh - 50px)}}
+@media(max-width:380px){.wrap{padding-inline:16px}.ticker{margin-inline:-16px}.basis strong{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main class="wrap">
+<header class="top"><div class="brand">✦ HEDGE · LOTTERY</div><div><span class="live">● LIVE</span>　圣诞特别企划</div></header>
+<div class="ticker"><span>✦ 好消息：债务已到账　✦ 出生即达标 · 概不退换　✦ 圣诞礼物限时派送　✦ 好消息：债务已到账　✦ 出生即达标 · 概不退换　✦ 圣诞礼物限时派送　</span></div>
+<section class="screen active" id="home">
+<div class="eyebrow">MERRY CHRISTMAS · 2026</div>
+<h1 class="hero-title">领取你的<em>股票</em></h1>
+<p class="sub">你的份额已预留 · 出生即达标 · 概不退换<br>一份来自“时代”的特别圣诞礼物</p>
+<div class="gift-stage"><div class="halo"></div><div class="gift" id="gift" role="button" aria-label="圣诞礼物"><div class="bow"></div><div class="ribbon"></div><div class="gift-lid"></div><div class="gift-box"></div></div></div>
+<button class="cta" id="claim">立即领取</button>
+<p class="tiny">出生即自动认领，无需申请。</p>
+<div class="disclaimer">讽刺性互动网页 · 所有金额及流程均为虚构演示<br>并非真实债权、股票、金融产品或官方服务</div>
+</section>
+<section class="screen" id="result">
+<div class="success"><div class="pill">✓ 领取成功</div><h2 class="result-heading">恭喜你，领到了恒大的债务</h2><div class="stamp">已到账</div><div class="amount">-¥1,731</div><div class="caption">中国恒大集团债务份额凭证 · 模拟数据</div>
+<h3 class="people-title">全家一起领，更热闹</h3><div class="people" id="people"></div>
+<div class="family-total" id="familyTotal">你家3口人合计 <strong>-¥5,193</strong></div>
+<button class="outline" id="refuse">我拒绝领取</button><div class="note" id="refuseNote">拒绝无效，出生即自动认领。</div></div>
+<div class="card"><div class="tag">PERSONAL CERTIFICATE</div><h3 class="section-title" style="margin-top:10px">债务凭证</h3><p style="color:#c7c1aa;font-size:13px;line-height:1.9;margin:0">1份 · 状态：已到期 · 不可退回 · 不可转让 · 终身有效<br><br><span style="color:#e65a70">真实对象</span><br>每一个普通家庭（本页面为讽刺模拟）</p></div>
+<div class="footer-actions"><button class="ghost" id="detailsBtn">查看债务拆分 ↓</button><button class="ghost" id="backBtn">重新开始</button></div>
+</section>
+<section class="screen" id="details">
+<div class="card"><div class="tag">DEBT STRUCTURE</div><h2 class="section-title" style="margin-top:10px">债务拆分</h2>
+<div class="debt-row"><div class="debt-top"><span>合约负债（收了房款，房子还没交）</span><b>-¥613 <small class="pct">35.4%</small></b></div><div class="track"><i style="width:100%"></i></div></div>
+<div class="debt-row"><div class="debt-top"><span>应付账款票据及其他应付款</span><b>-¥493 <small class="pct">28.5%</small></b></div><div class="track"><i style="width:80.4%"></i></div></div>
+<div class="debt-row"><div class="debt-top"><span>借款</span><b>-¥438 <small class="pct">25.3%</small></b></div><div class="track"><i style="width:71.4%"></i></div></div>
+<div class="debt-row"><div class="debt-top"><span>债券及票据</span><b>-¥187 <small class="pct">10.8%</small></b></div><div class="track"><i style="width:30.5%"></i></div></div>
+</div>
+<div class="card"><h2 class="section-title">计算依据</h2><div class="basis"><div><strong>¥24,374.1</strong><small>亿元<br>2022年末总负债</small></div><div class="operator">÷</div><div><strong>140,828</strong><small>万人<br>全国人口（示意）</small></div><div class="operator">=</div><div><strong style="color:#e84b68">-¥1,731</strong><small>每人一份<br>模拟均摊</small></div></div></div>
+<div class="disclaimer">以上为视频风格复刻所用的示意数值，不构成真实个人债务计算。<br>网页为讽刺作品，不代表恒大或任何机构。</div>
+<div class="footer-actions"><button class="ghost" id="resultBtn">← 返回结果</button><button class="ghost" id="againBtn">重新开始</button></div>
+</section>
+</main>
+<div class="modal" id="modal" aria-modal="true" role="dialog"><div class="modal-card"><div class="modal-gift">🎁</div><h2>正在领取</h2><div class="checks"><div class="check"><span>正在核对你是中国人</span><span class="dot" id="d1">✓</span></div><div class="check"><span>正在查询“股票”</span><span class="dot" id="d2">✓</span></div><div class="check"><span>正在分发你的债务</span><span class="dot" id="d3">✓</span></div></div><div class="progress"><div class="bar" id="bar"></div></div><p class="tiny" id="progressText">请稍候，圣诞礼物正在派送…</p></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const screens=["home","result","details"];
+function show(id){screens.forEach(s=>$(s).classList.toggle("active",s===id));window.scrollTo({top:0,behavior:"smooth"});}
+let people=3, refused=false;
+const perPerson=1731;
+function money(n){return "-¥"+n.toLocaleString("en-US");}
+function renderPeople(){
+ $("people").innerHTML=Array.from({length:6},(_,i)=>`<button class="person ${people===i+1?"selected":""}" data-n="${i+1}">${i+1}口人</button>`).join("");
+ $("people").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{people=Number(b.dataset.n);renderPeople();}));
+ $("familyTotal").innerHTML=`你家${people}口人合计 <strong>${money(people*perPerson)}</strong>`;
+}
+function startClaim(){
+ $("modal").classList.add("show");$("bar").style.width="0%";["d1","d2","d3"].forEach(x=>$(x).className="dot");
+ const steps=[["d1",25],["d2",62],["d3",100]];
+ steps.forEach(([id,p],i)=>setTimeout(()=>{$(id).classList.add("done");$("bar").style.width=p+"%";$("progressText").textContent=["身份核对完成…","债务查询完成…","正在生成你的专属凭证…"][i];if(i===2)setTimeout(()=>{$("modal").classList.remove("show");people=3;refused=false;$("refuseNote").textContent="拒绝无效，出生即自动认领。";renderPeople();show("result");},650);},700*(i+1)));
+}
+$("claim").addEventListener("click",startClaim);$("gift").addEventListener("click",startClaim);
+$("detailsBtn").onclick=()=>show("details");$("resultBtn").onclick=()=>show("result");
+$("backBtn").onclick=$("againBtn").onclick=()=>show("home");
+$("refuse").onclick=()=>{refused=true;$("refuseNote").textContent="系统已记录你的拒绝，账单照常到账。";$("refuse").textContent="已记录拒绝";};
+renderPeople();
+const snow=$("snow");for(let i=0;i<48;i++){let f=document.createElement("i");f.className="flake";f.style.left=Math.random()*100+"%";f.style.animationDuration=(7+Math.random()*12)+"s";f.style.animationDelay=(-Math.random()*18)+"s";f.style.opacity=.25+Math.random()*.7;f.style.transform=`scale(${.5+Math.random()*1.3})`;snow.appendChild(f);}
+</script>
+</body></html>
